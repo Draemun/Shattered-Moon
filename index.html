@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>PMD ~ SHATTERED MOON</title>
     <link rel="icon" type="image/png" href="img/iykyk.png">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=10">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="stars"></div>
     <div class="moon-crack"></div>
-    
+    <div class="mobile-bar" aria-hidden="true"></div>
+
     <div class="burger-menu" id="burgerMenu">
         <div class="burger-icon" onclick="toggleMenu()">
             <span></span>
@@ -63,6 +64,7 @@
             </div>
         </nav>
     </div>
+    <div id="backdrop" hidden onclick="closeMenu()"></div>
 
     <div class="search-container">
         <div class="search-icon" onclick="toggleSearch()">🔎︎</div>
@@ -114,6 +116,6 @@
     <script src="pages/about/roleplay/unsplintering.js"></script>
     <script src="pages/about/roleplay/combat.js"></script>
     <script src="loader.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>

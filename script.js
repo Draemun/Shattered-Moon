@@ -115,13 +115,24 @@ async function router() {
   window.scrollTo(0, 0)
 }
 
+function setMenuOpen(open) {
+  document.getElementById('sidebar').classList.toggle('open', open)
+  document.querySelector('.burger-icon').classList.toggle('open', open)
+  document.getElementById('backdrop').hidden = !open
+  if (open) closeSearch()
+}
+
 function toggleMenu() {
-  document.getElementById('sidebar').classList.toggle('open')
+  setMenuOpen(!document.getElementById('sidebar').classList.contains('open'))
+}
+
+function closeMenu() {
+  setMenuOpen(false)
 }
 
 function setActive(page) {
   updateIndicator(page)
-  setTimeout(() => document.getElementById('sidebar').classList.remove('open'), 300)
+  setTimeout(closeMenu, 300)
 }
 
 function updateIndicator(page) {
@@ -293,18 +304,38 @@ function highlightAndScroll(query) {
   }
 }
 
+function closeSearch() {
+  document.getElementById('searchResults').style.display = 'none'
+  document.getElementById('searchBox').classList.remove('active')
+}
+
 function toggleSearch() {
   const searchBox = document.getElementById('searchBox')
-  searchBox.classList.toggle('active')
   if (searchBox.classList.contains('active')) {
-    document.getElementById('searchInput').focus()
+    closeSearch()
+    return
   }
+  closeMenu()
+  searchBox.classList.add('active')
+  const input = document.getElementById('searchInput')
+  input.focus()
+  if (input.value.trim()) document.getElementById('searchResults').style.display = 'block'
 }
 
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('.search-container')) {
-    document.getElementById('searchResults').style.display = 'none'
-    document.getElementById('searchBox').classList.remove('active')
+  if (!e.target.closest('.search-container')) closeSearch()
+})
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeSearch()
+    closeMenu()
+  } else if (e.key === 'Enter' && e.target.id === 'searchInput') {
+    const first = document.querySelector('#searchResults .search-result-item[onclick]')
+    if (first) {
+      e.preventDefault()
+      first.click()
+    }
   }
 })
 

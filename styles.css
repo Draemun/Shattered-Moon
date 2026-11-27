@@ -142,6 +142,33 @@ body {
     box-shadow: 0 0 10px var(--glow-purple);
 }
 
+.burger-icon.open span:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+
+.burger-icon.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-icon.open span:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+.mobile-bar {
+    display: none;
+}
+
+#backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#backdrop[hidden] {
+    display: none;
+}
+
 .sidebar {
     position: fixed;
     top: 0;
@@ -1098,14 +1125,10 @@ footer p {
     transform: scale(1.1);
 }
 
-.search-box.active ~ .search-icon {
-    display: none;
-}
-
 .search-box {
     position: absolute;
     top: 0;
-    right: 0;
+    right: 55px;
     display: none;
 }
 
@@ -2508,4 +2531,72 @@ footer p {
 .col-locked {
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* Mobile top bar: burger + search (matches the Decoder) */
+@media (max-width: 768px) {
+    .mobile-bar {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 78px;
+        z-index: 90;
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .burger-menu {
+        top: 26px;
+    }
+
+    .search-container {
+        top: 16px;
+    }
+
+    .container {
+        padding-top: 108px;
+    }
+
+    .hero {
+        padding-top: 10px;
+    }
+
+    .hero .glitch {
+        line-height: 1.3;
+    }
+
+    .sidebar {
+        width: min(300px, 85vw);
+        left: calc(-1 * min(300px, 85vw));
+        padding-top: 96px;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .search-box {
+        position: fixed;
+        top: 78px;
+        left: 0;
+        right: 0;
+        padding: 12px 14px 14px;
+        background: rgba(10, 10, 15, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .search-results {
+        position: static;
+        margin-top: 10px;
+        max-height: 60vh;
+    }
+
+    #searchInput,
+    .search-results {
+        width: 100%;
+    }
 }
