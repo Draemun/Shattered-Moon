@@ -13,7 +13,7 @@ Noteworthy Characters are local celebrities (famous, infamous, or otherwise know
 | Guildmaster | Whyer |
 | Defense Commander & Vice Guildmaster | Rye |
 | Documentation Commander | Avira |
-| Reconnaissance Commanders | 2 Positions Open (They work in tandem.) |
+| Reconnaissance Commanders | Dusk and Dawn |
 | Builders Commander | Demo |
 | Providers Commander | Naiko |
 | Void Hunters Commander | Arkyn |

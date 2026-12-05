@@ -53,6 +53,7 @@ He wants to break them and corrupt them to prove that even perfection can be des
 | Gouging Fire [Echo] | The Smith | Intact / Neutral|
 | Wo-Chien [Echo] | / | MIA - Unknown |
 | Mewtwo [Aether] | The Instructor | Intact / Neutral |
+| Eternatus [Moira] | The Crowned Core | Intact / Protective |
 
 # AVAILABLE LEGENDARIES
 
@@ -75,7 +76,6 @@ He wants to break them and corrupt them to prove that even perfection can be des
 | Enamorus | / | / |
 | Dusk Mane Necrozma | / | / |
 | Zamazenta | / | / |
-| Eternatus | / | / |
 | Calyrex | / | / |
 | Spectrier | / | / |
 | Galastrier | / | / |
