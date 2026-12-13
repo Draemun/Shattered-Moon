@@ -2,7 +2,7 @@ function mapsPage() { return `
   <div class="container">
     <h1 style="text-align: center; margin-bottom: 24px;">MAPS</h1>
     <div style="display:flex; justify-content:center; gap:12px; margin-bottom:32px;">
-      <button onclick="showMap('miralen')" id="mapPillMiralen" style="background:var(--accent-purple); border:none; color:white; font-family:'Courier New',monospace; font-size:0.85rem; letter-spacing:2px; padding:10px 28px; border-radius:50px; cursor:pointer; box-shadow:0 0 15px var(--glow-purple); transition:all 0.3s;">MIRALEN</button>
+      <button onclick="showMap('miralen')" id="mapPillMiralen" style="background:var(--accent-purple); border:none; color:white; font-family:'Courier New',monospace; font-size:0.85rem; letter-spacing:2px; padding:10px 28px; border-radius:50px; cursor:pointer; transition:all 0.3s;">MIRALEN</button>
       <button onclick="showMap('legacy')" id="mapPillLegacy" style="background:var(--bg-secondary); border:1px solid var(--accent-purple); color:var(--text-secondary); font-family:'Courier New',monospace; font-size:0.85rem; letter-spacing:2px; padding:10px 28px; border-radius:50px; cursor:pointer; transition:all 0.3s;">LEGACY</button>
     </div>
     <div id="mapViewMiralen">${getMiralenMapContent()}</div>
@@ -33,7 +33,7 @@ function mapsPage() { return `
 function showMap(which) {
   document.getElementById('mapViewMiralen').style.display = which === 'miralen' ? '' : 'none';
   document.getElementById('mapViewLegacy').style.display = which === 'legacy' ? '' : 'none';
-  const active = 'background:var(--accent-purple); border:none; color:white; font-family:\'Courier New\',monospace; font-size:0.85rem; letter-spacing:2px; padding:10px 28px; border-radius:50px; cursor:pointer; box-shadow:0 0 15px var(--glow-purple); transition:all 0.3s;';
+  const active = 'background:var(--accent-purple); border:none; color:white; font-family:\'Courier New\',monospace; font-size:0.85rem; letter-spacing:2px; padding:10px 28px; border-radius:50px; cursor:pointer; transition:all 0.3s;';
   const inactive = 'background:var(--bg-secondary); border:1px solid var(--accent-purple); color:var(--text-secondary); font-family:\'Courier New\',monospace; font-size:0.85rem; letter-spacing:2px; padding:10px 28px; border-radius:50px; cursor:pointer; transition:all 0.3s;';
   document.getElementById('mapPillMiralen').style.cssText = which === 'miralen' ? active : inactive;
   document.getElementById('mapPillLegacy').style.cssText = which === 'legacy' ? active : inactive;

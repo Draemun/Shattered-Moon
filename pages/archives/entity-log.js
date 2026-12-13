@@ -60,8 +60,8 @@ const entityFoundPage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // found <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
@@ -102,8 +102,8 @@ const entityFarawayPage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // FARAWAY <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
@@ -146,8 +146,8 @@ const entityThornWeaverPage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // THORN WEAVER <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
@@ -187,8 +187,8 @@ const entityAlonePage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // THE ALONE <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
@@ -231,8 +231,8 @@ const entityNoMonsPage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // NO_MONS / NOT_THINGS <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
@@ -263,8 +263,8 @@ const entityAmbushPage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // AMBUSH <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
@@ -297,8 +297,8 @@ const entityTheLibraryPage = `
     <div class="terminal-page">
       <div class="terminal-header">
         <div class="terminal-dot"></div>
-        <div class="terminal-dot" style="background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.4);"></div>
-        <div class="terminal-dot" style="background: var(--accent-red); box-shadow: 0 0 6px rgba(239,68,68,0.4);"></div>
+        <div class="terminal-dot" style="background: #fbbf24;"></div>
+        <div class="terminal-dot" style="background: var(--accent-red);"></div>
         <span class="terminal-header-title">CHRONICLERS DB // ENTITY LOG // THE LIBRARY <span class="terminal-cursor"></span></span>
       </div>
       <div class="terminal-body">
