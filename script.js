@@ -205,25 +205,51 @@ function getPlainText(html) {
   return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim()
 }
 
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+}
+
+let searchTextPromise = null
+function getSearchTexts() {
+  if (!searchTextPromise) {
+    searchTextPromise = (async () => {
+      const copyUnlocked = window.copyUnlocked
+      const entries = await Promise.all(Object.entries(pageIndex).map(async ([key, page]) => {
+        try {
+          const raw = typeof page.content === 'function' ? await page.content() : page.content
+          return { key, title: page.title, text: getPlainText(raw) }
+        } catch {
+          return { key, title: page.title, text: '' }
+        }
+      }))
+      window.copyUnlocked = copyUnlocked
+      return entries
+    })()
+  }
+  return searchTextPromise
+}
+
+let searchRun = 0
 async function handleSearch(event) {
   const query = event.target.value.toLowerCase().trim()
   const resultsDiv = document.getElementById('searchResults')
+  const run = ++searchRun
 
   if (!query) {
     resultsDiv.style.display = 'none'
     return
   }
 
-  const matches = []
-  const seen = new Set()
+  const texts = await getSearchTexts()
+  if (run !== searchRun) return
 
-  for (const pageKey of Object.keys(pageIndex)) {
-    const page = pageIndex[pageKey]
-    let rawContent = typeof page.content === 'function' ? await page.content() : page.content
-    const plainText = getPlainText(rawContent)
+  const matches = []
+
+  for (const { key: pageKey, title, text: plainText } of texts) {
+    const page = { title }
     const plainLower = plainText.toLowerCase()
 
-    if (plainLower.includes(query) && !seen.has(pageKey)) {
+    if (plainLower.includes(query)) {
       const index = plainLower.indexOf(query)
       const start = Math.max(0, index - 60)
       const end = Math.min(plainText.length, index + query.length + 60)
@@ -234,7 +260,6 @@ async function handleSearch(event) {
       const occurrences = (plainLower.match(new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length
 
       matches.push({ key: pageKey, title: page.title, snippet, count: occurrences })
-      seen.add(pageKey)
     }
   }
 
@@ -242,9 +267,9 @@ async function handleSearch(event) {
 
   if (matches.length > 0) {
     resultsDiv.innerHTML = matches.map(match =>
-      `<div class="search-result-item" onclick="navigateToPage('${match.key}', '${query}')">
-        <div class="search-result-title">${match.title} <span class="search-count">(${match.count})</span></div>
-        <div class="search-result-snippet">${match.snippet}</div>
+      `<div class="search-result-item" onclick="navigateToPage('${match.key}')">
+        <div class="search-result-title">${escapeHtml(match.title)} <span class="search-count">(${match.count})</span></div>
+        <div class="search-result-snippet">${escapeHtml(match.snippet)}</div>
       </div>`
     ).join('')
     resultsDiv.style.display = 'block'
@@ -255,19 +280,18 @@ async function handleSearch(event) {
 }
 
 function navigateToPage(page, query = '') {
-  window.location.hash = page
   const searchInput = document.getElementById('searchInput')
-  const searchQuery = query || searchInput.value
+  const searchQuery = (query || searchInput.value).trim()
   searchInput.value = ''
-  document.getElementById('searchResults').style.display = 'none'
-  document.getElementById('searchBox').classList.remove('active')
-  
-  if (searchQuery) {
-    setTimeout(() => {
-      highlightAndScroll(searchQuery)
-    }, 100)
+  searchRun++
+  closeSearch()
+
+  const highlight = () => { if (searchQuery) setTimeout(() => highlightAndScroll(searchQuery), 0) }
+  if (location.hash.slice(1) === page) {
+    highlight()
   } else {
-    setTimeout(() => window.scrollTo(0, 0), 50)
+    document.addEventListener('routeRendered', highlight, { once: true })
+    window.location.hash = page
   }
 }
 
@@ -290,7 +314,13 @@ function highlightAndScroll(query) {
   nodes.forEach(node => {
     if (!node.nodeValue.toLowerCase().includes(query.toLowerCase())) return
     const span = document.createElement('span')
-    span.innerHTML = node.nodeValue.replace(regex, '<mark style="background: var(--accent-purple); color: white; padding: 2px 4px; border-radius: 3px;">$1</mark>')
+    node.nodeValue.split(regex).forEach((part, i) => {
+      if (i % 2 === 0) { span.append(part); return }
+      const mark = document.createElement('mark')
+      mark.style.cssText = 'background: var(--accent-purple); color: white; padding: 2px 4px; border-radius: 3px;'
+      mark.textContent = part
+      span.append(mark)
+    })
     node.parentNode.replaceChild(span, node)
     if (!firstMatch) firstMatch = span
   })
@@ -478,7 +508,6 @@ function toggleSubmenu(e, page) {
   }
 }
 
-// Column-only selection in tables: start selecting in a cell and only that column can be selected/copied
 function lockTableColumn(e) {
   document.querySelectorAll('.col-locked').forEach(c => c.classList.remove('col-locked'))
   const cell = e.target.closest && e.target.closest('td, th')

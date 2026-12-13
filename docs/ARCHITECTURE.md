@@ -157,12 +157,16 @@ The accordion code listens for `routeRendered`. Check that the copy doesn't atta
 
 ## Search
 
-`handleSearch()` in [script.js](../script.js) runs on each key press:
-1. It goes through every entry in `pageIndex`, renders the page (fetching its Markdown), and strips the HTML to plain text.
-2. It keeps pages containing the query, sorted by how many times it appears, with a short snippet.
-3. Clicking a result (or pressing Enter for the first one) opens the page, highlights the matches, and scrolls to the first one.
+`handleSearch()` in [script.js](../script.js) runs on every change to the search box (the `input` event, which Android keyboards fire reliably):
+1. On the first search, `getSearchTexts()` renders every page in `pageIndex` once (fetching its Markdown) and keeps its plain text. Later searches reuse that text, so after the first one they're instant. Because it's cached, edits to content show up in search only after a reload.
+2. It keeps pages containing the query, sorted by how many times it appears, with a short snippet. If you type faster than results arrive, only the latest query's results are shown.
+3. Clicking a result (or pressing Enter for the first one) opens the page. Once the page has finished rendering (`routeRendered`), it highlights the matches and scrolls to the first one.
+
+What search sees is only the text a page renders. Map pop-up text (the `lore` of map locations) only appears after a click, so it isn't searchable.
 
 Search only knows about pages in `pageIndex`. A page that's in `pages` but missing from `pageIndex` won't show up. Right now every page is in both, so keep it that way when adding one.
+
+Building the search text calls every page function. Pages shouldn't change global state when they're rendered: `teamCreationPage` sets `window.copyUnlocked`, so search saves and restores that value around the build.
 
 ## Keyword links
 
