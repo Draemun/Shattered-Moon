@@ -2191,6 +2191,15 @@ footer p {
     color: var(--text-primary);
 }
 
+.lore-content-section a:not([class]):not(.arc-back a),
+.lore-content-section a:not([class]):not(.arc-back a):visited {
+    color: var(--accent-cyan);
+}
+
+.lore-content-section a:not([class]):not(.arc-back a):hover {
+    color: var(--text-primary);
+}
+
 .arc-summary-card {
     background: rgba(139, 92, 246, 0.07);
     border: 1px solid var(--accent-purple);
