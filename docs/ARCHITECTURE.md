@@ -200,8 +200,6 @@ Two copy handlers exist:
 - In [index.html](../index.html): copying 10 or more characters replaces the clipboard with a protection notice, except on the pages listed in `copyAllowedPages` (currently Progression, Terrains and Team Creation). To allow copying on another page, add its route name to that list. The check uses the page you're on when you copy, so leaving an allowed page turns protection back on.
 - In [script.js](../script.js): in tables, a selection is locked to the column it started in, and copying gives just that column's cells, one per line.
 
-`index.html` also contains a hidden block of text aimed at scrapers. It isn't visible to readers.
-
 ## Caching after changes
 
 Browsers, phones especially, keep old copies of `styles.css` and `script.js`. `index.html` loads them with a version number (`styles.css?v=11`, `script.js?v=2`). **Raise the number whenever you change that file**, or visitors may keep seeing the old version. Other JS and Markdown files aren't versioned, so a hard refresh (Ctrl+F5) may be needed while testing.
