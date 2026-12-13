@@ -133,7 +133,7 @@ You can equip more than one weapon, but switching weapons takes up a full action
 ***Round 1***
 > John channels **Thunderbolt** through his **sword** (action). Bob tanks the Thunderbolt (reaction) and attack John with **Flamethrower** through his **axe** (action)
 
-***Round 2**
+***Round 2***
 > John dodges the **Flamethrower** (reaction), sheathes his **sword** and draws **dagger** (action). Bob attacks John with a **Flamethrower** through his **axe** (action).
 
 ***Round 3***
