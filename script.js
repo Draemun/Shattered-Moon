@@ -213,7 +213,6 @@ let searchTextPromise = null
 function getSearchTexts() {
   if (!searchTextPromise) {
     searchTextPromise = (async () => {
-      const copyUnlocked = window.copyUnlocked
       const entries = await Promise.all(Object.entries(pageIndex).map(async ([key, page]) => {
         try {
           const raw = typeof page.content === 'function' ? await page.content() : page.content
@@ -222,7 +221,6 @@ function getSearchTexts() {
           return { key, title: page.title, text: '' }
         }
       }))
-      window.copyUnlocked = copyUnlocked
       return entries
     })()
   }

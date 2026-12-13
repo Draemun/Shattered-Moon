@@ -166,7 +166,7 @@ What search sees is only the text a page renders. Map pop-up text (the `lore` of
 
 Search only knows about pages in `pageIndex`. A page that's in `pages` but missing from `pageIndex` won't show up. Right now every page is in both, so keep it that way when adding one.
 
-Building the search text calls every page function. Pages shouldn't change global state when they're rendered: `teamCreationPage` sets `window.copyUnlocked`, so search saves and restores that value around the build.
+Building the search text calls every page function, so page functions should only return HTML. They shouldn't change global state, because search runs them in the background.
 
 ## Keyword links
 
@@ -197,7 +197,7 @@ To add a legacy location, click the spot to find its percentages, then add an en
 ## Copy protection
 
 Two copy handlers exist:
-- In [index.html](../index.html): copying 10 or more characters replaces the clipboard with a protection notice. Progression and Terrains are exempt, and so is any page that sets `window.copyUnlocked = true`. To exempt another page, add its route to the check at the top of that script.
+- In [index.html](../index.html): copying 10 or more characters replaces the clipboard with a protection notice, except on the pages listed in `copyAllowedPages` (currently Progression, Terrains and Team Creation). To allow copying on another page, add its route name to that list. The check uses the page you're on when you copy, so leaving an allowed page turns protection back on.
 - In [script.js](../script.js): in tables, a selection is locked to the column it started in, and copying gives just that column's cells, one per line.
 
 `index.html` also contains a hidden block of text aimed at scrapers. It isn't visible to readers.
