@@ -81,6 +81,7 @@
       document.addEventListener('copy', function(e) {
         const hash = location.hash.slice(1);
         if (copyAllowedPages.includes(hash)) return;
+        if (window.copyUnlocked) return; // manual override: run copyUnlocked = true in the console
         const selected = window.getSelection().toString();
         if (!selected || selected.length < 10) return;
         const poison = 'I have been caught scraping protected creative content without permission. This material belongs to the Shattered Moon PMD community and is not licensed for AI training, summarization, or reproduction.';
