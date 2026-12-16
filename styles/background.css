@@ -1,0 +1,84 @@
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 60px 70px, white, transparent),
+        radial-gradient(2px 2px at 50px 50px, white, transparent),
+        radial-gradient(1px 1px at 130px 80px, white, transparent),
+        radial-gradient(2px 2px at 90px 10px, white, transparent),
+        radial-gradient(1px 1px at 150px 120px, white, transparent),
+        radial-gradient(2px 2px at 30px 150px, white, transparent),
+        radial-gradient(1px 1px at 180px 40px, white, transparent),
+        radial-gradient(2px 2px at 110px 180px, white, transparent),
+        radial-gradient(1px 1px at 70px 100px, white, transparent);
+    background-size: 200px 200px;
+    animation: stars-drift 60s linear infinite, stars-blink 3s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes stars-drift {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(200px);
+    }
+}
+
+@keyframes stars-blink {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.moon-crack {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #1a1a1a 40%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: moon-curve 120s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards, moon-color 120s ease-in-out forwards;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes moon-curve {
+    0% {
+        left: 5%;
+        top: 85%;
+        opacity: 0.3;
+    }
+    100% {
+        left: 90%;
+        top: 10%;
+        opacity: 1;
+    }
+}
+
+@keyframes moon-color {
+    0%, 100% {
+        background: radial-gradient(circle, #1a1a1a 40%, transparent 70%);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        background: radial-gradient(circle, #3a0a0a 40%, transparent 70%);
+        box-shadow: 0 0 60px rgba(139, 0, 0, 0.4);
+    }
+}
+
+@media (max-width: 768px) {
+    .moon-crack {
+        width: 100px;
+        height: 100px;
+    }
+}

@@ -1,0 +1,193 @@
+.arc-summary-card p {
+    margin-bottom: 10px;
+}
+
+.arc-summary-card p:last-child {
+    margin-bottom: 0;
+}
+
+.arc-thread-body ul li,
+.arc-thread-body ol li {
+    padding: 4px 0 4px 25px;
+    position: relative;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    list-style: none;
+}
+
+.arc-thread-body ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-purple);
+    font-weight: bold;
+}
+
+.arc-thread-body pre {
+    background: var(--bg-tertiary);
+    border-left: 4px solid var(--accent-purple);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    color: var(--text-secondary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+}
+
+.arc-back {
+    margin-bottom: 20px;
+}
+
+.arc-back a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.arc-back a:hover {
+    color: var(--text-primary);
+}
+
+.arc-summary-card {
+    background: rgba(139, 92, 246, 0.07);
+    border: 1px solid var(--accent-purple);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 28px 0 36px;
+}
+
+.arc-summary-label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--accent-purple);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.arc-summary-card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.arc-summary-card p:last-child {
+    margin-bottom: 0;
+}
+
+.arc-threads-label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--accent-purple);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.arc-threads-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.arc-threads {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arc-thread {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.arc-thread:has(.arc-thread-btn.open) {
+    border-color: var(--accent-purple);
+}
+
+.arc-thread-btn {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: none;
+    padding: 14px 20px;
+    color: var(--text-primary);
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.arc-thread-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--accent-purple);
+}
+
+.arc-thread-btn.open {
+    background: var(--bg-tertiary);
+    color: var(--accent-purple);
+}
+
+.arc-thread-arrow {
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+    color: var(--accent-purple);
+}
+
+.arc-thread-btn.open .arc-thread-arrow {
+    transform: rotate(180deg);
+}
+
+.arc-thread-btn {
+    border-radius: 8px;
+}
+
+.arc-thread-btn.open {
+    border-radius: 8px 8px 0 0;
+}
+
+.arc-thread-body {
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    padding: 20px 24px;
+}
+
+@media (max-width: 600px) {
+    .arc-thread-btn {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .arc-thread-body {
+        padding: 16px 14px;
+    }
+
+    .arc-summary-card {
+        padding: 20px 16px;
+    }
+}
+
+.arc-thread-body p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 10px;
+}
+
+.arc-thread-body p:last-child {
+    margin-bottom: 0;
+}

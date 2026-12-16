@@ -1,0 +1,220 @@
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    overflow: auto;
+    touch-action: manipulation;
+}
+
+.map-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.15) 0px,
+        transparent 1px,
+        transparent 2px,
+        rgba(255, 255, 255, 0.15) 3px
+    );
+    pointer-events: none;
+    border-radius: 12px;
+    opacity: 0.6;
+    z-index: 5;
+}
+
+.map-image {
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--accent-purple);
+    border-radius: 12px;
+    display: block;
+    cursor: pointer;
+}
+
+.map-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+
+.map-modal-content {
+    background: rgba(18, 18, 26, 0.6);
+    border: 2px solid var(--accent-purple);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.map-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--accent-red);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.map-modal-close:hover {
+    color: white;
+}
+
+.map-modal-content h2 {
+    color: var(--accent-purple);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.map-modal-content h3 {
+    color: var(--accent-cyan);
+    margin: 15px 0 10px 0;
+    font-size: 1.1rem;
+}
+
+.map-modal-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .map-modal-content {
+        max-width: 90vw;
+        max-height: 70vh;
+        padding: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .map-modal-content h2 {
+        font-size: 1.3rem;
+    }
+    
+    .map-modal-content h3 {
+        font-size: 1rem;
+    }
+    
+    .map-modal-content p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+    
+    .map-link-btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+.map-zoom-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.map-zoom-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-purple);
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.map-zoom-btn:hover {
+    background: var(--accent-purple);
+}
+
+.map-container.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    z-index: 500;
+    background: var(--bg-dark);
+    overflow: hidden;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-fullscreen-exit {
+    position: fixed;
+    top: 16px;
+    right: 70px;
+    z-index: 501;
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-red);
+    color: var(--accent-red);
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+    line-height: normal;
+    text-align: center;
+    padding-bottom: 4px;
+}
+
+.map-fullscreen-exit:hover {
+    background: var(--accent-red);
+    color: white;
+}
+
+.map-fullscreen-exit.visible {
+    display: flex;
+}
+
+.map-links {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-link-btn {
+    display: block;
+    padding: 12px 20px;
+    background: var(--accent-purple);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.map-link-btn:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}

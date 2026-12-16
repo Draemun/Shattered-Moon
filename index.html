@@ -5,7 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>PMD ~ SHATTERED MOON</title>
     <link rel="icon" type="image/png" href="img/iykyk.png">
-    <link rel="stylesheet" href="styles.css?v=14">
+    <link rel="stylesheet" href="styles/base.css?v=1">
+    <link rel="stylesheet" href="styles/background.css?v=1">
+    <link rel="stylesheet" href="styles/navigation.css?v=1">
+    <link rel="stylesheet" href="styles/search.css?v=1">
+    <link rel="stylesheet" href="styles/home.css?v=1">
+    <link rel="stylesheet" href="styles/content.css?v=1">
+    <link rel="stylesheet" href="styles/cards.css?v=1">
+    <link rel="stylesheet" href="styles/maps.css?v=1">
+    <link rel="stylesheet" href="styles/echo.css?v=1">
+    <link rel="stylesheet" href="styles/entity-log.css?v=1">
+    <link rel="stylesheet" href="styles/markdown.css?v=1">
+    <link rel="stylesheet" href="styles/factions.css?v=1">
+    <link rel="stylesheet" href="styles/arcs.css?v=1">
+    <link rel="stylesheet" href="styles/timeline.css?v=1">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -81,7 +94,7 @@
       document.addEventListener('copy', function(e) {
         const hash = location.hash.slice(1);
         if (copyAllowedPages.includes(hash)) return;
-        if (window.copyUnlocked) return; // manual override: run copyUnlocked = true in the console
+        if (window.copyUnlocked) return;
         const selected = window.getSelection().toString();
         if (!selected || selected.length < 10) return;
         const poison = 'I have been caught scraping protected creative content without permission. This material belongs to the Shattered Moon PMD community and is not licensed for AI training, summarization, or reproduction.';
