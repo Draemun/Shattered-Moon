@@ -58,13 +58,14 @@
                             <a href="#terrains" onclick="setActive('terrains')" data-page="terrains">Terrains</a>
                             <a href="#unsplintering" onclick="setActive('unsplintering')" data-page="unsplintering">Unsplintering</a>
                             <a href="#combat" onclick="setActive('combat')" data-page="combat">Combat</a>
+                            <a href="#roleplay-rewards" onclick="setActive('roleplay-rewards')" data-page="roleplay-rewards">Roleplay Rewards</a>
                         </div>
                     </div>
                     <div class="submenu">
                         <a href="#character-creation" onclick="event.stopPropagation(); toggleSubmenu(event, 'character-creation')" data-page="character-creation">Character Creation</a>
                         <div class="submenu-items">
                             <a href="#character-rules" onclick="setActive('character-rules')" data-page="character-rules">Character Rules</a>
-                            <a href="#progression" onclick="setActive('progression')" data-page="progression">Progression & Rewards</a>
+                            <a href="#progression" onclick="setActive('progression')" data-page="progression">Progression</a>
                             <a href="#factions" onclick="setActive('factions')" data-page="factions">Factions</a>
                             <a href="#parliament" onclick="setActive('parliament')" data-page="parliament">Parliament</a>
                             <a href="#splinters" onclick="setActive('splinters')" data-page="splinters">Soul Splinters</a>
@@ -90,7 +91,7 @@
     <main id="app"></main>
 
     <script>
-      const copyAllowedPages = ['progression', 'terrains', 'team-creation'];
+      const copyAllowedPages = ['progression', 'roleplay-rewards', 'terrains', 'team-creation'];
       document.addEventListener('copy', function(e) {
         const hash = location.hash.slice(1);
         if (copyAllowedPages.includes(hash)) return;
@@ -119,6 +120,7 @@
     <script src="pages/about/roleplay/terrains.js"></script>
     <script src="pages/about/character-creation/character-rules.js"></script>
     <script src="pages/about/character-creation/progression.js"></script>
+    <script src="pages/about/roleplay/roleplay-rewards.js"></script>
     <script src="pages/about/character-creation/factions.js"></script>
     <script src="pages/about/character-creation/parliament.js"></script>
     <script src="pages/about/character-creation/splinters.js"></script>
@@ -128,6 +130,6 @@
     <script src="pages/about/roleplay/unsplintering.js"></script>
     <script src="pages/about/roleplay/combat.js"></script>
     <script src="loader.js"></script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -43,6 +43,10 @@ const roleplayPage = `
         <span class="faction-row-name">Combat</span>
         <span class="faction-row-arrow">›</span>
       </a>
+      <a href="#roleplay-rewards" onclick="setActive('roleplay-rewards')" class="faction-row">
+        <span class="faction-row-name">Roleplay Rewards</span>
+        <span class="faction-row-arrow">›</span>
+      </a>
     </div>
   </div>
 `
@@ -57,7 +61,7 @@ const characterCreationPage = `
         <span class="faction-row-arrow">›</span>
       </a>
       <a href="#progression" onclick="setActive('progression')" class="faction-row">
-        <span class="faction-row-name">Progression & Rewards</span>
+        <span class="faction-row-name">Progression</span>
         <span class="faction-row-arrow">›</span>
       </a>
       <a href="#factions" onclick="setActive('factions')" class="faction-row">

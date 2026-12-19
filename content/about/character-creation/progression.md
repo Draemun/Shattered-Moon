@@ -4,6 +4,7 @@
 |---|---|
 | Normal Pokémon | 3,000 |
 | Mythical Pokémon | 3,000 |
+| Noteworthy Characters | 3,000 |
 | Lesser Souls | 3,000 |
 | Higher Souls | 4,000 |
 | Echelons | 4,000 |
@@ -96,25 +97,3 @@ Choose ONE specialized combat style:
 | 1x Corruption Reversal (Save 1 Pokémon from Call of the Void corruption, single use) | 1x Corruption Charm (Single use, one-hit soul splintering (requires consent from other RPer) |
 | 1x Lum Berries | 1x Lum Berries |
 | Mew's Blessing (Fully restore HP, once per RP) | Mew's Blessing (Fully restore HP, once per RP) |
-
-# ENDORSEMENT/REPORT SYSTEM
-
-| Source | Point Value | Availability |
-|---|---|---|
-| Standard (any) | 1 point | Unlimited |
-| Echelon | 3 points | Once per Echelon |
-| Faction Leader | 5 points | Once per Faction Leader |
-| Guildmasters/Special Characters | 10 points | Extremely rare |
-
-### Endorsement/Report Milestone Rewards
-
-*Endorse = Endorsements | Omni = Omniseeds | Void = Void Tokens*
-
-| Endorse | Joy Seeds | Credits | Omni | Void |
-|---|---|---|---|---|
-| 5 | 10x | 200 | -- | -- |
-| 10 | 15x | 400 | -- | -- |
-| 15 | 20x | 600 | -- | -- |
-| 20 | 25x | 800 | -- | -- |
-| 25 | 30x | 1,000 | -- | -- |
-| 30 | 35x | 1,500 | 5x | 1x |
