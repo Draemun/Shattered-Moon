@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>PMD ~ SHATTERED MOON</title>
     <link rel="icon" type="image/png" href="img/iykyk.png">
-    <link rel="stylesheet" href="styles/base.css?v=1">
+    <link rel="stylesheet" href="styles/base.css?v=2">
     <link rel="stylesheet" href="styles/background.css?v=1">
     <link rel="stylesheet" href="styles/navigation.css?v=1">
     <link rel="stylesheet" href="styles/search.css?v=1">
     <link rel="stylesheet" href="styles/home.css?v=1">
-    <link rel="stylesheet" href="styles/content.css?v=1">
+    <link rel="stylesheet" href="styles/content.css?v=2">
     <link rel="stylesheet" href="styles/cards.css?v=1">
     <link rel="stylesheet" href="styles/maps.css?v=1">
     <link rel="stylesheet" href="styles/echo.css?v=1">
@@ -33,50 +33,7 @@
             <span></span>
             <span></span>
         </div>
-        <nav class="sidebar" id="sidebar">
-            <a href="#home" onclick="setActive('home')" data-page="home">Home</a>
-            <a href="#lore" onclick="setActive('lore')" data-page="lore">Lore</a>
-            <a href="#timeline" onclick="setActive('timeline')" data-page="timeline">Timeline</a>
-            <a href="#maps" onclick="setActive('maps')" data-page="maps">Maps</a>
-            <a href="#arcs" onclick="setActive('arcs')" data-page="arcs">Arcs &amp; Events</a>
-            <div class="submenu">
-                <a href="#archives" onclick="setActive('archives')" data-page="archives">Archives</a>
-                <div class="submenu-items">
-                    <a href="#echo-miralen" onclick="setActive('echo-miralen')" data-page="echo-miralen">Echo of Miralen</a>
-                    <a href="#entity-log" onclick="setActive('entity-log')" data-page="entity-log">Entity Log</a>
-                </div>
-            </div>
-            <div class="submenu">
-                <a href="#about" onclick="setActive('about')" data-page="about">About</a>
-                <div class="submenu-items">
-                    <div class="submenu">
-                        <a href="#roleplay" onclick="event.stopPropagation(); toggleSubmenu(event, 'roleplay')" data-page="roleplay">Roleplay</a>
-                        <div class="submenu-items">
-                            <a href="#rp-rules" onclick="setActive('rp-rules')" data-page="rp-rules">Roleplay Rules</a>
-                            <a href="#evolution-forms" onclick="setActive('evolution-forms')" data-page="evolution-forms">Evolution & Forms</a>
-                            <a href="#gimmicks" onclick="setActive('gimmicks')" data-page="gimmicks">Gimmicks</a>
-                            <a href="#terrains" onclick="setActive('terrains')" data-page="terrains">Terrains</a>
-                            <a href="#unsplintering" onclick="setActive('unsplintering')" data-page="unsplintering">Unsplintering</a>
-                            <a href="#combat" onclick="setActive('combat')" data-page="combat">Combat</a>
-                            <a href="#roleplay-rewards" onclick="setActive('roleplay-rewards')" data-page="roleplay-rewards">Roleplay Rewards</a>
-                        </div>
-                    </div>
-                    <div class="submenu">
-                        <a href="#character-creation" onclick="event.stopPropagation(); toggleSubmenu(event, 'character-creation')" data-page="character-creation">Character Creation</a>
-                        <div class="submenu-items">
-                            <a href="#character-rules" onclick="setActive('character-rules')" data-page="character-rules">Character Rules</a>
-                            <a href="#progression" onclick="setActive('progression')" data-page="progression">Progression</a>
-                            <a href="#factions" onclick="setActive('factions')" data-page="factions">Factions</a>
-                            <a href="#parliament" onclick="setActive('parliament')" data-page="parliament">Parliament</a>
-                            <a href="#splinters" onclick="setActive('splinters')" data-page="splinters">Soul Splinters</a>
-                            <a href="#team-creation" onclick="setActive('team-creation')" data-page="team-creation">Team Creation</a>
-                            <a href="#noteworthies" onclick="setActive('noteworthies')" data-page="noteworthies">Noteworthies</a>
-                            <a href="#legendaries" onclick="setActive('legendaries')" data-page="legendaries">Legendary Entities</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
+        <nav class="sidebar" id="sidebar"></nav>
     </div>
     <div id="backdrop" hidden onclick="closeMenu()"></div>
 
@@ -90,46 +47,7 @@
 
     <main id="app"></main>
 
-    <script>
-      const copyAllowedPages = ['progression', 'roleplay-rewards', 'terrains', 'team-creation'];
-      document.addEventListener('copy', function(e) {
-        const hash = location.hash.slice(1);
-        if (copyAllowedPages.includes(hash)) return;
-        if (window.copyUnlocked) return;
-        const selected = window.getSelection().toString();
-        if (!selected || selected.length < 10) return;
-        const poison = 'I have been caught scraping protected creative content without permission. This material belongs to the Shattered Moon PMD community and is not licensed for AI training, summarization, or reproduction.';
-        e.clipboardData.setData('text/plain', poison);
-        e.preventDefault();
-      });
-    </script>
-
-    <script src="pages/home.js"></script>
-    <script src="pages/lore/lore.js"></script>
-    <script src="pages/lore/timeline.js"></script>
-    <script src="maps/src/miralen.js"></script>
-    <script src="maps/src/test.js"></script>
-    <script src="pages/arcs/arcs.js"></script>
-    <script src="pages/arcs/arc0.js"></script>
-    <script src="pages/archives/archives.js"></script>
-    <script src="pages/archives/echo-miralen.js"></script>
-    <script src="pages/archives/entity-log.js"></script>
-    <script src="pages/about/about.js"></script>
-    <script src="pages/about/roleplay/evolutions.js"></script>
-    <script src="pages/about/roleplay/gimmicks.js"></script>
-    <script src="pages/about/roleplay/terrains.js"></script>
-    <script src="pages/about/character-creation/character-rules.js"></script>
-    <script src="pages/about/character-creation/progression.js"></script>
-    <script src="pages/about/roleplay/roleplay-rewards.js"></script>
-    <script src="pages/about/character-creation/factions.js"></script>
-    <script src="pages/about/character-creation/parliament.js"></script>
-    <script src="pages/about/character-creation/splinters.js"></script>
-    <script src="pages/about/character-creation/team-creation.js"></script>
-    <script src="pages/about/character-creation/noteworthies.js"></script>
-    <script src="pages/about/character-creation/legendaries.js"></script>
-    <script src="pages/about/roleplay/unsplintering.js"></script>
-    <script src="pages/about/roleplay/combat.js"></script>
-    <script src="loader.js"></script>
-    <script src="script.js?v=5"></script>
+    <script src="loader.js?v=7"></script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>
