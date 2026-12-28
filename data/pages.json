@@ -237,10 +237,7 @@
       "sidebar": true,
       "md": "content/about/roleplay/terrains.md",
       "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.1l3oxii5k0rv",
-      "copy": true,
-      "keywords": [
-        "terrain"
-      ]
+      "copy": true
     },
     {
       "route": "unsplintering",
@@ -256,10 +253,7 @@
       "parent": "roleplay",
       "sidebar": true,
       "md": "content/about/roleplay/combat.md",
-      "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.0",
-      "keywords": [
-        "combat"
-      ]
+      "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.0"
     },
     {
       "route": "roleplay-rewards",
