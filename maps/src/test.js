@@ -871,6 +871,7 @@ function togglePOIs() {
 
 document.addEventListener('routeRendered', () => {
   const cl = document.getElementById('corruptedToggle');
+  if (!cl) return;
   const savedCl = localStorage.getItem('corruptedVisible');
   const showCl = savedCl === null ? true : savedCl === 'true';
   cl.checked = showCl;
