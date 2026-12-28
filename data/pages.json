@@ -1,0 +1,434 @@
+{
+  "version": 7,
+  "pages": [
+    {
+      "route": "home",
+      "title": "Home",
+      "sidebar": true,
+      "script": "pages/home.js",
+      "render": "homePage"
+    },
+    {
+      "route": "lore",
+      "title": "Lore",
+      "sidebar": true,
+      "script": "pages/lore/lore.js",
+      "render": "lorePage"
+    },
+    {
+      "route": "timeline",
+      "title": "Timeline",
+      "sidebar": true,
+      "script": "pages/lore/timeline.js",
+      "render": "timelinePage"
+    },
+    {
+      "route": "maps",
+      "title": "Maps",
+      "sidebar": true,
+      "script": [
+        "maps/src/miralen.js",
+        "maps/src/test.js"
+      ],
+      "render": "mapsPage",
+      "after": [
+        "initMap",
+        "initTestMap"
+      ]
+    },
+    {
+      "route": "arcs",
+      "title": "Arcs & Events",
+      "sidebar": true,
+      "hub": true
+    },
+    {
+      "route": "arc0",
+      "title": "Arc 0 - The Moonglitch",
+      "parent": "arcs",
+      "script": "pages/arcs/arc0.js",
+      "render": "arc0Page"
+    },
+    {
+      "route": "archives",
+      "title": "Archives",
+      "sidebar": true,
+      "hub": true
+    },
+    {
+      "route": "echo-miralen",
+      "title": "Echo of Miralen",
+      "parent": "archives",
+      "sidebar": true,
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoMiralenPage",
+      "keywords": [
+        "echo of miralen"
+      ]
+    },
+    {
+      "route": "echo-issue-21",
+      "title": "Issue #21 - Guild Factions",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue21Page"
+    },
+    {
+      "route": "echo-issue-26",
+      "title": "Issue #26 - Miralen Apex Rush",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue26Page"
+    },
+    {
+      "route": "echo-issue-27",
+      "title": "Issue #27 - Splinter in Veldenroot",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue27Page"
+    },
+    {
+      "route": "echo-issue-34",
+      "title": "Issue #34 - Where We Came From",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue34Page"
+    },
+    {
+      "route": "echo-issue-35",
+      "title": "Issue #35 - The Long Becoming",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue35Page"
+    },
+    {
+      "route": "echo-issue-36",
+      "title": "Issue #36 - The Conflicts That Built the World We Lost",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue36Page"
+    },
+    {
+      "route": "echo-issue-37",
+      "title": "Issue #37 - What We Are Today",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue37Page"
+    },
+    {
+      "route": "echo-issue-622",
+      "title": "Issue #622 - Glacien Hollow",
+      "parent": "echo-miralen",
+      "script": "pages/archives/echo-miralen.js",
+      "render": "echoIssue622Page"
+    },
+    {
+      "route": "entity-log",
+      "title": "Entity Log",
+      "parent": "archives",
+      "sidebar": true,
+      "script": "pages/archives/entity-log.js",
+      "render": "entityLogPage",
+      "keywords": [
+        "entity log"
+      ]
+    },
+    {
+      "route": "entity-found",
+      "title": "Entity: found",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityFoundPage"
+    },
+    {
+      "route": "entity-faraway",
+      "title": "Entity: Faraway",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityFarawayPage",
+      "keywords": [
+        "faraway"
+      ]
+    },
+    {
+      "route": "entity-thorn-weaver",
+      "title": "Entity: Thorn Weaver",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityThornWeaverPage",
+      "keywords": [
+        "thorn weaver"
+      ]
+    },
+    {
+      "route": "entity-alone",
+      "title": "Entity: The Alone",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityAlonePage"
+    },
+    {
+      "route": "entity-no-mons",
+      "title": "Entity: No_Mons / Not_Things",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityNoMonsPage"
+    },
+    {
+      "route": "entity-ambush",
+      "title": "Entity: Ambush",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityAmbushPage"
+    },
+    {
+      "route": "entity-the-library",
+      "title": "Entity: The Library",
+      "parent": "entity-log",
+      "script": "pages/archives/entity-log.js",
+      "render": "entityTheLibraryPage"
+    },
+    {
+      "route": "about",
+      "title": "About",
+      "sidebar": true,
+      "hub": true
+    },
+    {
+      "route": "roleplay",
+      "title": "Roleplay",
+      "parent": "about",
+      "sidebar": true,
+      "hub": true
+    },
+    {
+      "route": "rp-rules",
+      "title": "Roleplay Rules",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/rp-rules.md"
+    },
+    {
+      "route": "evolution-forms",
+      "title": "Evolution & Forms",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/evolutions.md",
+      "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.yg1xncua9ewx",
+      "keywords": [
+        "evolution"
+      ]
+    },
+    {
+      "route": "gimmicks",
+      "title": "Gimmicks",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/gimmicks.md",
+      "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.y2rodh8o40m1",
+      "keywords": [
+        "gimmick"
+      ]
+    },
+    {
+      "route": "terrains",
+      "title": "Terrains",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/terrains.md",
+      "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.1l3oxii5k0rv",
+      "copy": true,
+      "keywords": [
+        "terrain"
+      ]
+    },
+    {
+      "route": "unsplintering",
+      "title": "Unsplintering",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/unsplintering.md",
+      "original": "https://discord.com/channels/1426570529200017549/1427628103345115166"
+    },
+    {
+      "route": "combat",
+      "title": "Combat",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/combat.md",
+      "original": "https://docs.google.com/document/d/1oFa1ElLHFozPk4z0nEiFfDemHHAvpU6Lickm-dGqaIM/edit?tab=t.0",
+      "keywords": [
+        "combat"
+      ]
+    },
+    {
+      "route": "roleplay-rewards",
+      "title": "Roleplay Rewards",
+      "parent": "roleplay",
+      "sidebar": true,
+      "md": "content/about/roleplay/roleplay-rewards.md",
+      "copy": true
+    },
+    {
+      "route": "character-creation",
+      "title": "Character Creation",
+      "parent": "about",
+      "sidebar": true,
+      "hub": true
+    },
+    {
+      "route": "character-rules",
+      "title": "Character Rules",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/character-rules.md",
+      "original": "https://discord.com/channels/1426570529200017549/1427574833654272010"
+    },
+    {
+      "route": "progression",
+      "title": "Progression",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/progression.md",
+      "original": "https://docs.google.com/document/d/17zF2vHcF3EHldp8ANJUfR5i0Rr0FLfetq4IWwEHErkQ/edit?tab=t.0",
+      "copy": true
+    },
+    {
+      "route": "factions",
+      "title": "Factions",
+      "parent": "character-creation",
+      "sidebar": true,
+      "hub": true
+    },
+    {
+      "route": "faction-guild-rank",
+      "title": "Guild Rank Progression",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/guild-rank-progression.md"
+    },
+    {
+      "route": "faction-wardens",
+      "title": "The Wardens",
+      "label": "Wardens",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/wardens.md"
+    },
+    {
+      "route": "faction-chroniclers",
+      "title": "The Chroniclers",
+      "label": "Chroniclers",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/chroniclers.md"
+    },
+    {
+      "route": "faction-scouts",
+      "title": "The Scouts",
+      "label": "Scouts",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/scouts.md"
+    },
+    {
+      "route": "faction-builders",
+      "title": "The Builders",
+      "label": "Builders",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/builders.md"
+    },
+    {
+      "route": "faction-providers",
+      "title": "The Providers",
+      "label": "Providers",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/providers.md"
+    },
+    {
+      "route": "faction-void-hunters",
+      "title": "The Void Hunters",
+      "label": "Void Hunters",
+      "parent": "factions",
+      "group": "Guild",
+      "md": "content/about/character-creation/factions/void-hunters.md"
+    },
+    {
+      "route": "faction-independent",
+      "title": "Independent Factions",
+      "parent": "factions",
+      "group": "Independent",
+      "md": "content/about/character-creation/factions/independent.md"
+    },
+    {
+      "route": "faction-the-lost",
+      "title": "The Lost",
+      "parent": "factions",
+      "group": "Independent",
+      "md": "content/about/character-creation/factions/the-lost.md"
+    },
+    {
+      "route": "faction-voidsworn",
+      "title": "The Voidsworn Cult",
+      "label": "The Voidsworn",
+      "parent": "factions",
+      "group": "Independent",
+      "script": "pages/about/character-creation/factions.js",
+      "render": "factionVoidswornPage"
+    },
+    {
+      "route": "parliament",
+      "title": "Parliament",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/parliament.md",
+      "original": "https://docs.google.com/document/d/17zF2vHcF3EHldp8ANJUfR5i0Rr0FLfetq4IWwEHErkQ/edit?tab=t.oef8j17mawd6"
+    },
+    {
+      "route": "splinters",
+      "title": "Soul Splinters",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/splinters.md",
+      "split": true,
+      "original": "https://docs.google.com/document/d/17zF2vHcF3EHldp8ANJUfR5i0Rr0FLfetq4IWwEHErkQ/edit?tab=t.6yw2abcn2i54",
+      "keywords": [
+        "soul splinter",
+        "splinter"
+      ]
+    },
+    {
+      "route": "team-creation",
+      "title": "Team Creation",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/team-creation.md",
+      "original": "https://discord.com/channels/1426570529200017549/1427579441978019880",
+      "copy": true
+    },
+    {
+      "route": "noteworthies",
+      "title": "Noteworthies",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/noteworthies.md",
+      "keywords": [
+        "echelon",
+        "praetor",
+        "archon"
+      ]
+    },
+    {
+      "route": "legendaries",
+      "title": "Legendary Entities",
+      "parent": "character-creation",
+      "sidebar": true,
+      "md": "content/about/character-creation/legendaries.md",
+      "keywords": [
+        "legendary"
+      ]
+    }
+  ]
+}

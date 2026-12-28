@@ -1,117 +1,183 @@
-const pages = {
-  home: homePage,
-  lore: lorePage,
-  timeline: timelinePage,
-  maps: mapsPage,
-  arcs: arcsPage,
-  arc0: arc0Page,
-  archives: archivesPage,
-  'echo-miralen': echoMiralenPage,
-  'echo-issue-21': echoIssue21Page,
-  'echo-issue-26': echoIssue26Page,
-  'echo-issue-27': echoIssue27Page,
-  'echo-issue-34': echoIssue34Page,
-  'echo-issue-35': echoIssue35Page,
-  'echo-issue-36': echoIssue36Page,
-  'echo-issue-37': echoIssue37Page,
-  'echo-issue-622': echoIssue622Page,
-  'entity-log': entityLogPage,
-  'entity-found': entityFoundPage,
-  'entity-faraway': entityFarawayPage,
-  'entity-thorn-weaver': entityThornWeaverPage,
-  'entity-alone': entityAlonePage,
-  'entity-no-mons': entityNoMonsPage,
-  'entity-ambush': entityAmbushPage,
-  'entity-the-library': entityTheLibraryPage,
-  about: aboutPage,
-  roleplay: roleplayPage,
-  'rp-rules': rpRulesPage,
-  'evolution-forms': evolutionFormsPage,
-  gimmicks: gimmicksPage,
-  terrains: terrainsPage,
-  unsplintering: unsplinteringPage,
-  'character-creation': characterCreationPage,
-  'character-rules': characterRulesPage,
-  progression: progressionPage,
-  'roleplay-rewards': roleplayRewardsPage,
-  factions: factionsPage,
-  'faction-guild-rank': factionGuildRankPage,
-  'faction-wardens': factionWardensPage,
-  'faction-chroniclers': factionChroniclersPage,
-  'faction-scouts': factionScoutsPage,
-  'faction-builders': factionBuildersPage,
-  'faction-providers': factionProvidersPage,
-  'faction-void-hunters': factionVoidHuntersPage,
-  'faction-independent': factionIndependentPage,
-  'faction-the-lost': factionTheLostPage,
-  'faction-voidsworn': factionVoidswornPage,
-  parliament: parliamentPage,
-  splinters: splintersPage,
-  'team-creation': teamCreationPage,
-  noteworthies: noteworthiesPage,
-  legendaries: legendariesPage,
-  combat: combatPage
+const site = { version: 0, pages: [], byRoute: {} }
+const NAME = /^[A-Za-z_$][\w$]*$/
+const ROUTE = /^[a-z0-9-]+$/
+
+async function loadSite() {
+  const res = await fetch('data/pages.json', { cache: 'no-cache' })
+  if (!res.ok) throw new Error('Could not load data/pages.json')
+  const data = await res.json()
+  site.version = data.version ?? 0
+  site.pages = (data.pages ?? []).filter(p => ROUTE.test(p.route ?? ''))
+  site.byRoute = Object.fromEntries(site.pages.map(p => [p.route, p]))
 }
 
-const keywordLinks = {
-  'soul splinter': 'splinters',
-  'splinter': 'splinters',
-  'echelon': 'noteworthies',
-  'praetor': 'noteworthies',
-  'archon': 'noteworthies',
-  'echo of miralen': 'echo-miralen',
-  'entity log': 'entity-log',
-  'faraway': 'entity-faraway',
-  'found': 'entity-found',
-  'thorn weaver': 'entity-thorn-weaver',
-  'combat': 'combat',
-  'gimmick': 'gimmicks',
-  'terrain': 'terrains',
-  'evolution': 'evolution-forms',
-  'legendary': 'legendaries'
-}
-
-function linkifyKeywords(content) {
-  const tempDiv = document.createElement('div')
-  tempDiv.innerHTML = content
-  
-  const walker = document.createTreeWalker(tempDiv, NodeFilter.SHOW_TEXT, null, false)
-  const nodesToReplace = []
-  
-  while (walker.nextNode()) {
-    nodesToReplace.push(walker.currentNode)
-  }
-  
-  nodesToReplace.forEach(node => {
-    let text = node.nodeValue
-    let modified = false
-    
-    Object.keys(keywordLinks).forEach(keyword => {
-      const regex = new RegExp(`\\b(${keyword})\\b`, 'gi')
-      if (regex.test(text)) {
-        text = text.replace(regex, `<a href="#${keywordLinks[keyword.toLowerCase()]}" class="keyword-link">$1</a>`)
-        modified = true
-      }
-    })
-    
-    if (modified) {
-      const span = document.createElement('span')
-      span.innerHTML = text
-      node.parentNode.replaceChild(span, node)
-    }
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const tag = document.createElement('script')
+    tag.src = `${src}?v=${site.version}`
+    tag.onload = resolve
+    tag.onerror = () => reject(new Error(`Could not load ${src}`))
+    document.body.appendChild(tag)
   })
-  
-  return tempDiv.innerHTML
 }
 
+async function loadPageScripts() {
+  const scripts = [...new Set(site.pages.flatMap(p => [].concat(p.script ?? [])))]
+  for (const src of scripts) await loadScript(src).catch(err => console.error(err))
+}
+
+function globalByName(name) {
+  if (!NAME.test(name ?? '')) return undefined
+  try {
+    return Function(`return typeof ${name} === 'undefined' ? undefined : ${name}`)()
+  } catch {
+    return undefined
+  }
+}
+
+function childrenOf(route) {
+  return site.pages.filter(p => p.parent === route)
+}
+
+function labelOf(page) {
+  return page.label ?? page.title ?? page.route
+}
+
+function pageLink(page, cls = 'faction-row') {
+  return `<a href="#${page.route}" onclick="setActive('${page.route}')" class="${cls}">
+        <span class="faction-row-name">${escapeHtml(labelOf(page))}</span>
+        <span class="faction-row-arrow">›</span>
+      </a>`
+}
+
+function backLink(page) {
+  const parent = site.byRoute[page.parent]
+  if (!parent) return ''
+  return `<div class="arc-back"><a href="#${parent.route}" onclick="setActive('${parent.route}')">← Back to ${escapeHtml(labelOf(parent))}</a></div>`
+}
+
+function originalLink(page) {
+  if (!/^https:\/\//.test(page.original ?? '')) return ''
+  return `<p style="text-align:center;margin-top:30px;"><a href="${escapeHtml(page.original)}" target="_blank" rel="noopener" class="discord-link">View Original</a></p>`
+}
+
+function hubView(page) {
+  const kids = childrenOf(page.route)
+  const groups = [...new Set(kids.map(k => k.group).filter(Boolean))]
+  const body = groups.length
+    ? `<h2 style="text-align:center; margin-bottom: 40px;">${escapeHtml(labelOf(page).toUpperCase())}</h2>
+    ${groups.map(g => `<div class="faction-group">
+      <div class="faction-group-label">${escapeHtml(g)}</div>
+      ${kids.filter(k => k.group === g).map(k => pageLink(k)).join('\n      ')}
+    </div>`).join('\n    ')}`
+    : `<div class="faction-group">
+      <div class="faction-group-label">${escapeHtml(labelOf(page))}</div>
+      ${kids.map(k => pageLink(k)).join('\n      ')}
+    </div>`
+  return `<div class="container">${backLink(page)}${body}</div>`
+}
+
+async function markdownView(page) {
+  const files = [].concat(page.md)
+  const parts = await Promise.all(files.map(loadMd))
+  const html = parts.join('')
+  const sections = page.split ? html.split(/<hr\s*\/?>/) : [html]
+  return `<div class="container">${backLink(page)}${sections.map(s => `<section class="lore-content-section">${s}</section>`).join('')}${originalLink(page)}</div>`
+}
+
+async function renderPage(page) {
+  if (page.md) return markdownView(page)
+  if (page.hub) return hubView(page)
+  const content = globalByName(page.render)
+  if (typeof content === 'function') return await content()
+  if (typeof content === 'string') return content
+  throw new Error(`Page ${page.route} has nothing to render`)
+}
+
+function sidebarItem(page, depth) {
+  const kids = childrenOf(page.route).filter(k => k.sidebar)
+  const click = kids.length && depth > 0
+    ? `event.stopPropagation(); toggleSubmenu(event, '${page.route}')`
+    : `setActive('${page.route}')`
+  const link = `<a href="#${page.route}" onclick="${click}" data-page="${page.route}">${escapeHtml(labelOf(page))}</a>`
+  if (!kids.length) return link
+  return `<div class="submenu">${link}<div class="submenu-items">${kids.map(k => sidebarItem(k, depth + 1)).join('')}</div></div>`
+}
+
+function renderSidebar() {
+  const top = site.pages.filter(p => p.sidebar && !site.byRoute[p.parent]?.sidebar)
+  document.getElementById('sidebar').innerHTML = top.map(p => sidebarItem(p, 0)).join('')
+}
+
+const KEYWORD_SKIP = 'a, h1, h2, h3, h4, h5, h6, button, code, pre, mark, .no-keywords, .search-container'
+
+function keywordList() {
+  return site.pages
+    .flatMap(p => (p.keywords ?? []).map(word => ({ word: String(word).toLowerCase(), route: p.route })))
+    .filter(k => k.word)
+    .sort((a, b) => b.word.length - a.word.length)
+}
+
+function linkifyKeywords(root, current) {
+  const keywords = keywordList().filter(k => k.route !== current)
+  if (!keywords.length) return
+  const byWord = Object.fromEntries(keywords.map(k => [k.word, k.route]))
+  const pattern = new RegExp(`\\b(${keywords.map(k => k.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?:e?s)?\\b`, 'gi')
+  const used = new Set()
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: node => node.parentElement?.closest(KEYWORD_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  })
+  const nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
+  for (const node of nodes) {
+    const text = node.nodeValue
+    pattern.lastIndex = 0
+    const frag = document.createDocumentFragment()
+    let last = 0
+    let changed = false
+    for (const match of text.matchAll(pattern)) {
+      const route = byWord[match[1].toLowerCase()]
+      if (!route || used.has(route)) continue
+      used.add(route)
+      frag.append(text.slice(last, match.index))
+      const a = document.createElement('a')
+      a.href = `#${route}`
+      a.className = 'keyword-link'
+      a.textContent = match[0]
+      frag.append(a)
+      last = match.index + match[0].length
+      changed = true
+    }
+    if (!changed) continue
+    frag.append(text.slice(last))
+    node.replaceWith(frag)
+  }
+}
+
+let routeRun = 0
 async function router() {
-  const hash = location.hash.slice(1) || 'home'
-  let content = pages[hash] || pages.home
-  if (typeof content === 'function') content = await content()
-  document.getElementById('app').innerHTML = content
-  linkifyKeywords(document.getElementById('app'))
-  updateIndicator(hash)
-  if (hash === 'maps') { initMap(); initTestMap(); }
+  const run = ++routeRun
+  const hash = location.hash.slice(1)
+  const page = site.byRoute[hash] ?? site.byRoute.home
+  if (!page) return
+  let html
+  try {
+    html = await renderPage(page)
+  } catch (err) {
+    console.error(err)
+    html = `<div class="container"><section class="lore-content-section"><p style="color:var(--accent-red)">This page could not be loaded.</p></section></div>`
+  }
+  if (run !== routeRun) return
+  const app = document.getElementById('app')
+  app.innerHTML = html
+  linkifyKeywords(app, page.route)
+  updateIndicator(page.route)
+  for (const name of [].concat(page.after ?? [])) {
+    const fn = globalByName(name)
+    if (typeof fn === 'function') {
+      try { fn() } catch (err) { console.error(err) }
+    }
+  }
   document.dispatchEvent(new Event('routeRendered'))
   window.scrollTo(0, 0)
 }
@@ -138,67 +204,23 @@ function setActive(page) {
 
 function updateIndicator(page) {
   document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'))
-  const activeLink = document.querySelector(`[data-page="${page}"]`)
+  const activeLink = document.querySelector(`.sidebar [data-page="${page}"]`)
   if (activeLink) activeLink.classList.add('active')
 }
 
 window.addEventListener('hashchange', router)
-window.addEventListener('load', router)
-
-const pageIndex = {
-  'home': { title: 'Home', content: homePage },
-  'lore': { title: 'Lore', content: lorePage },
-  'timeline': { title: 'Timeline', content: timelinePage },
-  'maps': { title: 'Maps', content: mapsPage },
-  'arcs': { title: 'Arcs & Events', content: arcsPage },
-  'arc0': { title: 'Arc 0 - The Moonglitch', content: arc0Page },
-  'archives': { title: 'Archives', content: archivesPage },
-  'echo-miralen': { title: 'Echo of Miralen', content: echoMiralenPage },
-  'echo-issue-21': { title: 'Issue #21 - Guild Factions', content: echoIssue21Page },
-  'echo-issue-26': { title: 'Issue #26 - Miralen Apex Rush', content: echoIssue26Page },
-  'echo-issue-27': { title: 'Issue #27 - Splinter in Veldenroot', content: echoIssue27Page },
-  'echo-issue-34': { title: 'Issue #34 - Where We Came From', content: echoIssue34Page },
-  'echo-issue-35': { title: 'Issue #35 - The Long Becoming', content: echoIssue35Page },
-  'echo-issue-36': { title: 'Issue #36 - The Conflicts That Built the World We Lost', content: echoIssue36Page },
-  'echo-issue-37': { title: 'Issue #37 - What We Are Today', content: echoIssue37Page },
-  'echo-issue-622': { title: 'Issue #622 - Glacien Hollow', content: echoIssue622Page },
-  'entity-log': { title: 'Entity Log', content: entityLogPage },
-  'entity-found': { title: 'Entity: found', content: entityFoundPage },
-  'entity-faraway': { title: 'Entity: Faraway', content: entityFarawayPage },
-  'entity-thorn-weaver': { title: 'Entity: Thorn Weaver', content: entityThornWeaverPage },
-  'entity-alone': { title: 'Entity: The Alone', content: entityAlonePage },
-  'entity-no-mons': { title: 'Entity: No_Mons / Not_Things', content: entityNoMonsPage },
-  'entity-ambush': { title: 'Entity: Ambush', content: entityAmbushPage },
-  'entity-the-library': { title: 'Entity: The Library', content: entityTheLibraryPage },
-  'about': { title: 'About', content: aboutPage },
-  'roleplay': { title: 'Roleplay', content: roleplayPage },
-  'rp-rules': { title: 'RP Rules', content: rpRulesPage },
-  'character-creation': { title: 'Character Creation', content: characterCreationPage },
-  'character-rules': { title: 'Character Rules', content: characterRulesPage },
-  'progression': { title: 'Progression', content: progressionPage },
-  'roleplay-rewards': { title: 'Roleplay Rewards', content: roleplayRewardsPage },
-  'factions': { title: 'Factions', content: factionsPage },
-  'faction-guild-rank': { title: 'Guild Rank Progression', content: factionGuildRankPage },
-  'faction-wardens': { title: 'The Wardens', content: factionWardensPage },
-  'faction-chroniclers': { title: 'The Chroniclers', content: factionChroniclersPage },
-  'faction-scouts': { title: 'The Scouts', content: factionScoutsPage },
-  'faction-builders': { title: 'The Builders', content: factionBuildersPage },
-  'faction-providers': { title: 'The Providers', content: factionProvidersPage },
-  'faction-void-hunters': { title: 'The Void Hunters', content: factionVoidHuntersPage },
-  'faction-independent': { title: 'Independent Factions', content: factionIndependentPage },
-  'faction-the-lost': { title: 'The Lost', content: factionTheLostPage },
-  'faction-voidsworn': { title: 'The Voidsworn Cult', content: factionVoidswornPage },
-  'parliament': { title: 'Parliament', content: parliamentPage },
-  'splinters': { title: 'Soul Splinters', content: splintersPage },
-  'team-creation': { title: 'Team Creation', content: teamCreationPage },
-  'noteworthies': { title: 'Noteworthies', content: noteworthiesPage },
-  'legendaries': { title: 'Legendary Entities', content: legendariesPage },
-  'evolution-forms': { title: 'Evolution & Forms', content: evolutionFormsPage },
-  'gimmicks': { title: 'Gimmicks', content: gimmicksPage },
-  'terrains': { title: 'Terrains', content: terrainsPage },
-  'unsplintering': { title: 'Unsplintering', content: unsplinteringPage },
-  'combat': { title: 'Combat', content: combatPage }
-}
+window.addEventListener('load', async () => {
+  try {
+    await loadSite()
+  } catch (err) {
+    console.error(err)
+    document.getElementById('app').innerHTML = `<div class="container"><section class="lore-content-section"><p style="color:var(--accent-red)">The site could not be loaded.</p></section></div>`
+    return
+  }
+  renderSidebar()
+  await loadPageScripts()
+  router()
+})
 
 function getPlainText(html) {
   const d = document.createElement('div')
@@ -208,23 +230,19 @@ function getPlainText(html) {
 }
 
 function escapeHtml(text) {
-  return text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  return String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
 
 let searchTextPromise = null
 function getSearchTexts() {
   if (!searchTextPromise) {
-    searchTextPromise = (async () => {
-      const entries = await Promise.all(Object.entries(pageIndex).map(async ([key, page]) => {
-        try {
-          const raw = typeof page.content === 'function' ? await page.content() : page.content
-          return { key, title: page.title, text: getPlainText(raw) }
-        } catch {
-          return { key, title: page.title, text: '' }
-        }
-      }))
-      return entries
-    })()
+    searchTextPromise = Promise.all(site.pages.filter(p => p.search !== false).map(async page => {
+      try {
+        return { key: page.route, title: page.title, text: getPlainText(await renderPage(page)) }
+      } catch {
+        return { key: page.route, title: page.title, text: '' }
+      }
+    }))
   }
   return searchTextPromise
 }
@@ -482,8 +500,8 @@ function closeMapModal() {
 
 
 document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[data-page="roleplay"], a[data-page="character-creation"]')
-  if (link && link.parentElement.classList.contains('submenu')) {
+  const link = e.target.closest('.submenu-items > .submenu > a')
+  if (link) {
     const submenu = link.parentElement
     const isOpen = submenu.classList.contains('open')
     if (!isOpen) {
@@ -520,8 +538,20 @@ function lockTableColumn(e) {
 document.addEventListener('mousedown', lockTableColumn)
 document.addEventListener('touchstart', lockTableColumn, { passive: true })
 
+function copyAllowed() {
+  return Boolean(window.copyUnlocked || site.byRoute[location.hash.slice(1)]?.copy)
+}
+
+const COPY_POISON = 'I have been caught scraping protected creative content without permission. This material belongs to the Shattered Moon PMD community and is not licensed for AI training, summarization, or reproduction.'
+
 document.addEventListener('copy', e => {
   const sel = window.getSelection()
+  if (!copyAllowed()) {
+    if (sel.toString().length < 10) return
+    e.clipboardData.setData('text/plain', COPY_POISON)
+    e.preventDefault()
+    return
+  }
   if (!sel.rangeCount) return
   const range = sel.getRangeAt(0)
   const startCell = range.startContainer.parentElement?.closest('td, th')
