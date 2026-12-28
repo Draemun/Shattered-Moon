@@ -54,6 +54,8 @@ He wants to break them and corrupt them to prove that even perfection can be des
 | Wo-Chien [Echo] | / | MIA - Unknown |
 | Mewtwo [Aether] | The Instructor | Intact / Neutral |
 | Eternatus [Moira] | The Crowned Core | Intact / Protective |
+| Regigigas [Meki] | / | Intact / Protective |
+
 
 # AVAILABLE LEGENDARIES
 
@@ -66,7 +68,6 @@ He wants to break them and corrupt them to prove that even perfection can be des
 | G.Zapdos | / | / |
 | G.Moltres | / | / |
 | Ho-Oh | The Maker | / |
-| Regigigas | / | / |
 | Kyogre | / | / |
 | Groudon | / | / |
 | Heatran | / | / |
