@@ -49,6 +49,40 @@ Archons mirror the rank and standing of Praetors, but exist outside the guild st
 
 They all receive the full suite of Goal 7 rewards, though their promotion does not grant any stat increase. They have a chance to be invited to more exclusive missions.
 
+# SETTLEMENT LEADERSHIP
+
+| Role | Availability |
+|---|---|
+| Mayor | 4 Positions Open |
+| Warden Sheriff | 4 Positions Open |
+| Void Hunter Sheriff | 4 Positions Open |
+
+**Mayors** are responsible for overseeing individual settlements throughout the Shattered Territories. They serve as local leaders, coordinating community affairs, addressing residents' concerns, and working alongside the Guild to maintain the stability and development of their settlements.
+
+**Warden Sheriffs** are responsible for maintaining law and order within their assigned settlements. Unlike the other Wardens, who operate across Miralen, Sheriffs are stationed primarily within their communities, overseeing local security, responding to threats, and coordinating defensive efforts when necessary.
+
+**Void Hunter Sheriffs** specialize in protecting their respective settlement against Void-related threats. They oversee local Void Hunter operations, monitor signs of corruption, and coordinate responses to dangerous entities or disturbances that threaten their communities.
+
+Each settlement's Warden Sheriff and Void Hunter Sheriff serve as counterparts, working side by side to protect their community. While Wardens focus on maintaining order and handling conventional threats, Void Hunters specialize in corruption and Void-related dangers. Neither holds authority over the other, and both are expected to cooperate to ensure their settlement's safety.
+
+Mayors and Sheriffs receive a **Lucky Egg + Amulet Coin upon character submission**, but do not receive increased starting/ending stats.
+
+# ECHORUNNERS
+
+| Role | Availability |
+|---|---|
+| Echorunner | Several Positions Open |
+
+Echorunners are highly respected operatives entrusted with delivering critical information and communications across the Shattered Territories, particularly to scouting camps and outposts operating deep within dangerous or corrupted regions.
+
+While modern communication networks make information readily accessible throughout much of Miralen, heavily corrupted areas present a significant amount of microfrequencies emitted by Void Echoes that generate interference that disrupts communication signals. In these circumstances, Echorunners venture through hazardous territory, maintaining contact between the Guild and those operating beyond the reach of its communication networks.
+
+Echorunners frequently travel alone through hostile environments, where encounters with Husks, Echoes and Higher Souls are an ever-present danger. They must be capable of defending themselves without immediate assistance, while possessing the survival skills necessary to endure prolonged journeys through corrupted territory.
+
+Above all, Echorunners are expected to uphold strict confidentiality. The information they carry may contain sensitive intelligence, classified reports, or critical operational details that could endanger entire expeditions or settlements if exposed. 
+
+The title of Echorunner is considered a great honour, reserved for those who have demonstrated exceptional resilience, independence, and dedication. Regardless of faction (outlaws and mercs are not allowed, guild and guild affiliated), those who bear this title are trusted with responsibilities that can determine the success or survival of entire expeditions.
+
 # HIGHER SOULS
 
 | Role | Availability |
