@@ -103,7 +103,7 @@ Because of this, Soul Splintering must be included in the character's backstory.
 <table>
 <thead><tr><th>Role</th><th>Availability</th></tr></thead>
 <tbody>
-<tr><td>Parliament Representative</td><td><ul><li>Twirl - Mystic Forest</li><li>Plattima - Aetheria</li><li>Wendy - Frozen Waterfalls</li><li>Ozzy - Haunted Ruins</li><li>Sairan - Burning Badlands</li></ul></td></tr>
+<tr><td>Parliament Representative</td><td><ul><li>Twirl - Mystic Forest</li><li>Plattima - Aetheria</li><li>Wendy - Frozen Waterfalls</li><li>N/A - Haunted Ruins</li><li>Sairan - Burning Badlands</li></ul></td></tr>
 <tr><td>Noteworthy Character</td><td>Several Positions Open</td></tr>
 </tbody>
 </table>
