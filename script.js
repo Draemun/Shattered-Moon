@@ -15,6 +15,7 @@ function loadScript(src) {
   return new Promise((resolve, reject) => {
     const tag = document.createElement('script')
     tag.src = `${src}?v=${site.version}`
+    tag.async = false
     tag.onload = resolve
     tag.onerror = () => reject(new Error(`Could not load ${src}`))
     document.body.appendChild(tag)
@@ -23,7 +24,7 @@ function loadScript(src) {
 
 async function loadPageScripts() {
   const scripts = [...new Set(site.pages.flatMap(p => [].concat(p.script ?? [])))]
-  for (const src of scripts) await loadScript(src).catch(err => console.error(err))
+  await Promise.all(scripts.map(src => loadScript(src).catch(err => console.error(err))))
 }
 
 function globalByName(name) {
@@ -209,7 +210,7 @@ function updateIndicator(page) {
 }
 
 window.addEventListener('hashchange', router)
-window.addEventListener('load', async () => {
+async function startSite() {
   try {
     await loadSite()
   } catch (err) {
@@ -220,7 +221,10 @@ window.addEventListener('load', async () => {
   renderSidebar()
   await loadPageScripts()
   router()
-})
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startSite)
+else startSite()
 
 function getPlainText(html) {
   const d = document.createElement('div')
